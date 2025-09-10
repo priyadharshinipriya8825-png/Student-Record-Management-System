@@ -1,0 +1,30 @@
+import sqlite3
+
+def create_db():
+conn = sqlite3.connect("students.db")
+cursor = conn.cursor()
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students(
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+name TEXT,
+roll_no TEXT,
+marks INTEGER
+)
+""")
+conn.commit()
+conn.close()
+
+def add_student(name, roll_no, marks):
+conn = sqlite3.connect("students.db")
+cursor = conn.cursor()
+cursor.execute("INSERT INTO students (name, roll_no, marks) VALUES (?, ?, ?)", (name, roll_no, marks))
+conn.commit()
+conn.close()
+
+def view_students():
+conn = sqlite3.connect("students.db")
+cursor = conn.cursor()
+cursor.execute("SELECT * FROM students")
+rows = cursor.fetchall()
+conn.close()
+return rows
